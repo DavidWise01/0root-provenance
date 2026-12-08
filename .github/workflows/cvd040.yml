@@ -1,4 +1,4 @@
-name: CVD 041 — Dual Independent Witness Succession
+name: CVD 042 — Enrollment Succession
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           lake-package-directory: formal
           build: true
           axiom-audit: true
-          axiom-audit-root: CVD041
+          axiom-audit-root: CVD042
 
   rust-custody:
     name: Rust cryptography and cross-session replay
