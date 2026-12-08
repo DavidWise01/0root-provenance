@@ -159,11 +159,15 @@ impl WitnessAttestation {
         out
     }
 
-    pub fn issue(highwater: &SignedHighwater, witness_key: &SigningKey) -> BaseResult<Self> {
+    pub fn issue(
+        highwater: &SignedHighwater,
+        witness_id: impl Into<String>,
+        witness_key: &SigningKey,
+    ) -> BaseResult<Self> {
         let verifying = witness_key.verifying_key();
         let mut attestation = Self {
             schema: ATTESTATION_SCHEMA.to_owned(),
-            witness_id: highwater.witness_id.clone(),
+            witness_id: witness_id.into(),
             succession_id: highwater.succession_id.clone(),
             session_id: highwater.session_id.clone(),
             sequence: highwater.sequence,
