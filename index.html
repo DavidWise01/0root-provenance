@@ -64,9 +64,9 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;justify-co
       <div class="card">
         <h2>Durable custody succession — CVD 040</h2>
         <p><strong>Signed receipt highwater · cross-session rollback verification</strong></p>
-        <div class="kv"><div>Formal</div><div><a href="/formal/CVD040.lean">Lean proof module</a> — monotonic highwater, succession identity, signature-gated admission, rollback rejection</div></div>
-        <div class="kv"><div>Rust</div><div><a href="/rust/cvd040/">Ed25519 custody crate</a> — source receipt + distinct witness signature, linked highwater, compare-and-advance storage</div></div>
-        <div class="kv"><div>Specification</div><div><a href="/cvd/CUSTODY_040.md">CVD 040 protocol and trust boundaries</a></div></div>
+        <div class="kv"><div>Formal</div><div><a href="https://github.com/DavidWise01/0root-provenance/blob/main/formal/CVD040.lean">Lean proof module</a> — monotonic highwater, succession identity, signature-gated admission, rollback rejection</div></div>
+        <div class="kv"><div>Rust</div><div><a href="https://github.com/DavidWise01/0root-provenance/tree/main/rust/cvd040">Ed25519 custody crate</a> — source receipt + distinct witness signature, linked highwater, compare-and-advance storage</div></div>
+        <div class="kv"><div>Specification</div><div><a href="https://github.com/DavidWise01/0root-provenance/blob/main/cvd/CUSTODY_040.md">CVD 040 protocol and trust boundaries</a></div></div>
         <div class="kv"><div>CI</div><div><a href="https://github.com/DavidWise01/0root-provenance/actions/workflows/cvd040.yml">Lean-first / Rust-second workflow</a></div></div>
         <p class="note">A missing retained checkpoint is HOLD, never implicit genesis. The included file adapter is a local implementation; production independent custody still requires separately administered witness keys and storage outside the source repository and its control plane.</p>
       </div>
