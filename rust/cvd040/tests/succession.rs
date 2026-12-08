@@ -138,6 +138,56 @@ fn stale_compare_and_swap_is_rejected() {
 }
 
 #[test]
+fn tampered_retained_highwater_is_rejected_before_admission() {
+    let (source, witness) = keys();
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("external-custody/highwater.json");
+    let store = FileAnchorStore::new(&path);
+    let receipt0 = SignedReceipt::issue(
+        "succession-A",
+        "session-001",
+        0,
+        None,
+        "1".repeat(64),
+        &source,
+    );
+    let highwater0 = SignedHighwater::issue(
+        "succession-A",
+        "session-001",
+        0,
+        receipt0.digest().unwrap(),
+        None,
+        "independent-witness",
+        &witness,
+    );
+    provision_genesis(
+        &store,
+        &receipt0,
+        &highwater0,
+        &source.verifying_key(),
+        &witness.verifying_key(),
+    )
+    .unwrap();
+
+    // Simulate unauthorized editing of the retained checkpoint bytes.
+    let mut altered = store.load().unwrap();
+    altered.session_id = "substituted-retained-session".into();
+    std::fs::write(&path, serde_json::to_vec(&altered).unwrap()).unwrap();
+
+    let (receipt1, highwater1) = next(&source, &witness, &highwater0, "session-002", 1);
+    assert!(matches!(
+        advance(
+            &store,
+            &receipt1,
+            &highwater1,
+            &source.verifying_key(),
+            &witness.verifying_key()
+        ),
+        Err(CustodyError::InvalidSignature)
+    ));
+}
+
+#[test]
 fn unprovisioned_store_fails_closed() {
     let store = MemoryAnchorStore::default();
     assert!(matches!(store.load(), Err(CustodyError::Unprovisioned)));
