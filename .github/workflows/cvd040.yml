@@ -1,4 +1,4 @@
-name: CVD 042 — Enrollment Succession
+name: CVD 043 — Current Epoch Admission
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           lake-package-directory: formal
           build: true
           axiom-audit: true
-          axiom-audit-root: CVD042
+          axiom-audit-root: CVD043
 
   rust-custody:
     name: Rust cryptography and cross-session replay
