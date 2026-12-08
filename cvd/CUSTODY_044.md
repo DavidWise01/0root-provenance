@@ -1,0 +1,5 @@
+# CVD 044 — Authenticated retained state
+
+The verifier binds the canonical serialized CVD-043 state (enrollment history, receipt sequence, digest and session) to a domain-separated Ed25519 commitment. The commitment carries succession, revision, epoch, receipt ordinal and previous commitment digest. Verification requires the exact commitment digest from independently retained configuration. A valid older snapshot or competing signed branch fails against the current pin.
+
+Successor verification checks both signatures, exact prior pin, exact revision increment, predecessor commitment and nondecreasing epoch/receipt ordinals. This is a structural verifier, not full authorization of the state transition. CVD-043 admission must still be checked by the signing authority. The external signer must be separately administered and its pin independently retained. No atomic external pin advancement, live admission integration, signed transition authorization, or crash recovery is claimed. Production finality remains HOLD. Tests use synthetic fixtures and a temporary local file; see CI for results.
