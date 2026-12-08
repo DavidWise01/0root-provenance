@@ -482,3 +482,5 @@ mod internal_tests {
 
 /// CVD-041 dual-witness independent custody extension.
 pub mod dual_witness;
+
+pub mod enrollment;
