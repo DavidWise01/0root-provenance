@@ -1,0 +1,5 @@
+# CVD 043 — Current epoch admission
+
+A local retained authority serializes rotation and receipt admission using one exclusive lock and an fsync/rename transaction. Rotation validates the complete signed enrollment ancestry and expected current tip. Receipt admission requires the source signature, both currently enrolled witness signatures over the exact receipt digest and epoch digest, exact next receipt sequence, predecessor digest and changed session.
+
+The authority file is the trusted mutable state. Its receipt fields are not independently authenticated at rest; replacing the entire file with an authentic old snapshot can defeat rollback protection. The history check derives its tip from the authority file rather than an independent pin. Therefore this adapter is a laboratory transaction boundary, not independent finality. It is additive, not a replacement of the CVD-041 admission API; no existing state migration, production service, crash-injection qualification or independent custody is claimed. Stale lock and pending file recovery require operator review. See CI for actual test results.
