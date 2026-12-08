@@ -22,6 +22,7 @@ For an initialized succession, admission requires all of the following:
 - receipt's prior digest equals the retained receipt digest;
 - the new highwater's prior digest equals the retained highwater digest;
 - the new highwater binds exactly the candidate receipt digest, sequence, and session;
+- the currently retained highwater signature re-verifies against the separately configured witness key; and
 - the external store's compare-and-advance succeeds against the exact checkpoint read by this verifier.
 
 A missing store is **UNPROVISIONED/HOLD**, never an implicit empty genesis. Genesis provisioning is an explicit one-time operation. A stale writer, stale lock, signature error, missing checkpoint, or branch conflict fails closed.
@@ -30,7 +31,7 @@ A missing store is **UNPROVISIONED/HOLD**, never an implicit empty genesis. Gene
 
 - `formal/CVD040.lean` proves signature-gated admission, succession identity preservation, strict highwater increase, cross-session requirement, predecessor continuity, rollback rejection, and distinct source/witness identities.
 - `rust/cvd040` implements Ed25519 signatures, length-prefixed canonical signing bytes, SHA-256 receipt/checkpoint digests, file-backed atomic highwater replacement, and compare-and-swap admission.
-- `rust/cvd040/tests/succession.rs` covers restart replay, stale predecessor, same-session replay, forged receipt, forged witness checkpoint, key reuse, stale CAS, and unprovisioned stores.
+- `rust/cvd040/tests/succession.rs` covers restart replay, stale predecessor, same-session replay, forged receipt, forged witness checkpoint, tampering of the retained checkpoint, key reuse, stale CAS, and unprovisioned stores.
 - `.github/workflows/cvd040.yml` runs the Lean kernel build and Rust regression suite.
 
 ## Local commands
