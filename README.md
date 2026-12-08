@@ -17,6 +17,19 @@ Records:
 - `lineage.pdf` — lineage documentation
 - `.well-known/security.txt`
 
+## Durable custody succession — CVD 040
+
+CVD 040 extends the CVD 039 external checkpoint with independently signed receipt highwater and cross-session rollback verification.
+
+- Lean module: `formal/CVD040.lean` (signature-gated protocol invariants; no cryptographic implementation claims)
+- Rust crate: `rust/cvd040` (Ed25519 receipt and witness signatures, SHA-256 links, external highwater store, compare-and-advance)
+- Specification: `cvd/CUSTODY_040.md`
+- CI: `.github/workflows/cvd040.yml` (Lean kernel build first; Rust replay/security tests only after Lean succeeds)
+
+The source receipt signer and external custody witness use distinct public keys. The signed highwater binds the succession, session, sequence, exact receipt digest, and predecessor highwater digest. A missing retained store is UNPROVISIONED/HOLD rather than an empty genesis. The file adapter uses exclusive provisioning and atomic compare-and-advance; production independence still requires separately administered keys and storage outside the source repository/control plane.
+
+**Qualification boundary:** Lean proves the protocol implications conditional on signature-validity predicates. Rust tests exercise the cryptographic and storage adapter. Passing CI does not by itself prove that production keys or storage are independently administered, nor does it establish legal authorship or ownership.
+
 ## Deploy
 
 **Docker / nginx:**
