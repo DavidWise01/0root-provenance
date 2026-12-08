@@ -488,3 +488,5 @@ pub mod enrollment;
 pub mod current_admission;
 
 pub mod retained_commitment;
+
+pub mod commitment_consumption;
