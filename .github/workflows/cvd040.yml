@@ -1,4 +1,4 @@
-name: CVD 043 — Current Epoch Admission
+name: CVD 044 — Retained State Commitment
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           lake-package-directory: formal
           build: true
           axiom-audit: true
-          axiom-audit-root: CVD043
+          axiom-audit-root: CVD044
 
   rust-custody:
     name: Rust cryptography and cross-session replay
