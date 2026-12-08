@@ -492,3 +492,5 @@ pub mod retained_commitment;
 pub mod commitment_consumption;
 
 pub mod authorization_journal;
+
+pub mod observed_transaction;
