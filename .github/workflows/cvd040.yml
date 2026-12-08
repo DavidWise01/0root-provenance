@@ -1,4 +1,4 @@
-name: CVD 044 — Retained State Commitment
+name: CVD 045 — Commitment Consumption
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           lake-package-directory: formal
           build: true
           axiom-audit: true
-          axiom-audit-root: CVD044
+          axiom-audit-root: CVD045
 
   rust-custody:
     name: Rust cryptography and cross-session replay
