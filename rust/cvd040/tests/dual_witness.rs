@@ -54,8 +54,8 @@ fn make_record(
     // receipt key is used only in this helper's name to make source/witness
     // role separation visually obvious; the signed receipt already exists.
     let _ = source_receipt_key;
-    let a = WitnessAttestation::issue(&highwater, witness_a).unwrap();
-    let b = WitnessAttestation::issue(&highwater, witness_b).unwrap();
+    let a = WitnessAttestation::issue(&highwater, "witness-A", witness_a).unwrap();
+    let b = WitnessAttestation::issue(&highwater, "witness-B", witness_b).unwrap();
     RetainedDualHighwater::new(highwater, vec![a, b])
 }
 
@@ -249,8 +249,8 @@ fn source_key_cannot_be_reused_as_custody_witness() {
     let record = RetainedDualHighwater::new(
         highwater.clone(),
         vec![
-            WitnessAttestation::issue(&highwater, &source).unwrap(),
-            WitnessAttestation::issue(&highwater, &witness_b).unwrap(),
+            WitnessAttestation::issue(&highwater, "witness-source", &source).unwrap(),
+            WitnessAttestation::issue(&highwater, "witness-B", &witness_b).unwrap(),
         ],
     );
     let dir = tempfile::tempdir().unwrap();
