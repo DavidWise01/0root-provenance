@@ -8,3 +8,6 @@ lean_lib CVD040
 
 @[default_target]
 lean_lib CVD041
+
+@[default_target]
+lean_lib CVD042
