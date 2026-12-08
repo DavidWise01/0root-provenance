@@ -287,6 +287,9 @@ pub fn advance<S: AnchorStore>(
         return Err(CustodyError::KeySeparation);
     }
     let current = store.load()?;
+    // Never trust the retained file merely because it lives outside this repo:
+    // verify its witness signature before using it as the rollback boundary.
+    current.verify(witness_key)?;
     if receipt.succession_id != current.succession_id
         || proposed.succession_id != current.succession_id
     {
