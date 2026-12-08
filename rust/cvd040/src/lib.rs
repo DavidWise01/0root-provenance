@@ -479,3 +479,6 @@ mod internal_tests {
         assert!(matches!(reopened.load(), Err(CustodyError::Unprovisioned)));
     }
 }
+
+/// CVD-041 dual-witness independent custody extension.
+pub mod dual_witness;
