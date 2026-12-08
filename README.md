@@ -62,3 +62,17 @@ ROOT0 TRIAD:       18d8f32cfcaab3f0460071efdc44eb6eff1f0298d177cc8555ac2f0af8493
 
 *i build the tools that build the tools*  
 *© 2026 0root.ai*
+
+
+## Dual independent witness succession — CVD 041
+
+CVD 041 extends the signed highwater with two separately enrolled Ed25519 witnesses. Each must attest to the exact highwater digest, succession, session, and sequence. A two-member roster is accepted only when its SHA-256 pin is supplied independently of the mutable source ledger, and the roster declares distinct witness identities, keys, and administrator domains.
+
+- Lean module: `formal/CVD041.lean`
+- Rust extension: `rust/cvd040/src/dual_witness.rs`
+- Adversarial tests: `rust/cvd040/tests/dual_witness.rs`
+- Protocol and qualification limits: `cvd/CUSTODY_041.md`
+
+The retained record contains both attestations and is persisted using exclusive provisioning, fsync, atomic rename, and compare-and-advance. A missing store, missing signature, duplicate signer, roster-pin mismatch, or stale successor is HOLD.
+
+**Qualification boundary:** CI verifies the mathematical model and Rust implementation. Distinct administrator labels in a pinned roster are not proof of real-world organizational separation. Independent custody remains HOLD until two distinct operators, their keys, and the retained store are provisioned under separate administration.
