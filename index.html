@@ -72,6 +72,16 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;justify-co
       </div>
 
       <div class="card">
+        <h2>Dual independent witness succession — CVD 041</h2>
+        <p><strong>Two enrolled witnesses · pinned roster · dual-signed retained highwater</strong></p>
+        <div class="kv"><div>Lean</div><div><a href="https://github.com/DavidWise01/0root-provenance/blob/main/formal/CVD041.lean">CVD 041 proof module</a> — both signatures, separate keys and administrator domains, monotonic succession</div></div>
+        <div class="kv"><div>Rust</div><div><a href="https://github.com/DavidWise01/0root-provenance/blob/main/rust/cvd040/src/dual_witness.rs">Dual-witness retention</a> — externally pinned roster, exact checkpoint attestations, atomic compare-and-advance</div></div>
+        <div class="kv"><div>Tests</div><div><a href="https://github.com/DavidWise01/0root-provenance/blob/main/rust/cvd040/tests/dual_witness.rs">Adversarial test suite</a> — restart, replay, tampering, duplicate/missing witnesses, roster substitution</div></div>
+        <div class="kv"><div>Specification</div><div><a href="https://github.com/DavidWise01/0root-provenance/blob/main/cvd/CUSTODY_041.md">CVD 041 protocol and limits</a></div></div>
+        <p class="note">Both signatures and the exact roster pin are required on every admission. Distinct roster administrator labels are a checkable configuration, not proof of real-world separation. Production independent custody remains HOLD until separately administered operators, keys, and storage are provisioned.</p>
+      </div>
+
+      <div class="card">
         <h2>Closure Loop — 4/4 PASS</h2>
         <div class="kv"><div>C1 Core Relation</div><div>Hierarchical governance with axioms as witnesses ≡ Constitutional AI</div></div>
         <div class="kv"><div>C2 Structure</div><div>3/2/1 compression preserved (L0→L1→L2)</div></div>
