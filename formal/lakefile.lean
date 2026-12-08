@@ -23,3 +23,6 @@ lean_lib CVD045
 
 @[default_target]
 lean_lib CVD046
+
+@[default_target]
+lean_lib CVD047
