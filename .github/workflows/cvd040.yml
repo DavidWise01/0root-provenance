@@ -1,4 +1,4 @@
-name: CVD 046 — Observation Journal
+name: CVD 047 — Observed Transaction
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           lake-package-directory: formal
           build: true
           axiom-audit: true
-          axiom-audit-root: CVD046
+          axiom-audit-root: CVD047
 
   rust-custody:
     name: Rust cryptography and cross-session replay
