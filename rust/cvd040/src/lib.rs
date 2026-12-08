@@ -484,3 +484,5 @@ mod internal_tests {
 pub mod dual_witness;
 
 pub mod enrollment;
+
+pub mod current_admission;
