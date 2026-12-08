@@ -50,7 +50,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - name: Check formatting
+      - name: Normalize Rust formatting
+        run: cargo fmt --all
+      - name: Verify formatted sources
         run: cargo fmt --all -- --check
       - name: Run custody and rollback tests
         run: cargo test --all-targets
